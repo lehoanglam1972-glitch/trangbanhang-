@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lê Hoàng Lâm AI — Sản phẩm số AI cho người Việt</title>
+<style>
+  :root{
+    --bg: #0b0a08;
+    --bg-raised: #16140f;
+    --bg-raised-2: #1e1b14;
+    --border: #2c2820;
+    --text: #f2ede2;
+    --text-muted: #b3ab99;
+    --text-faint: #7d7666;
+    --gold: #d9a94c;
+    --gold-bright: #f0c572;
+    --gold-dim: rgba(217,169,76,0.14);
+    --teal: #4fd8c4;
+    --teal-dim: rgba(79,216,196,0.14);
+    --shadow: rgba(0,0,0,0.45);
+    --font-display: 'Segoe UI Semibold', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    --font-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: Consolas, 'SF Mono', 'Cascadia Mono', monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg: #faf6ec;
+      --bg-raised: #ffffff;
+      --bg-raised-2: #f3ecdb;
+      --border: #e4dac0;
+      --text: #201c14;
+      --text-muted: #6b6252;
+      --text-faint: #948a75;
+      --gold: #a97a24;
+      --gold-bright: #8a611a;
+      --gold-dim: rgba(169,122,36,0.12);
+      --teal: #128070;
+      --teal-dim: rgba(18,128,112,0.10);
+      --shadow: rgba(60,45,10,0.12);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0b0a08; --bg-raised: #16140f; --bg-raised-2: #1e1b14; --border: #2c2820;
+    --text: #f2ede2; --text-muted: #b3ab99; --text-faint: #7d7666;
+    --gold: #d9a94c; --gold-bright: #f0c572; --gold-dim: rgba(217,169,76,0.14);
+    --teal: #4fd8c4; --teal-dim: rgba(79,216,196,0.14); --shadow: rgba(0,0,0,0.45);
+  }
+  :root[data-theme="light"]{
+    --bg: #faf6ec; --bg-raised: #ffffff; --bg-raised-2: #f3ecdb; --border: #e4dac0;
+    --text: #201c14; --text-muted: #6b6252; --text-faint: #948a75;
+    --gold: #a97a24; --gold-bright: #8a611a; --gold-dim: rgba(169,122,36,0.12);
+    --teal: #128070; --teal-dim: rgba(18,128,112,0.10); --shadow: rgba(60,45,10,0.12);
+  }
+
+  *{ box-sizing: border-box; }
+  body{ margin:0; }
+  .page{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin:0; }
+  a{ color: inherit; }
+  .container{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position: sticky; top:0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 24px; gap: 16px;
+  }
+  .brand{ display:flex; align-items:baseline; gap:8px; text-decoration:none; }
+  .brand-name{ font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em; color: var(--text); }
+  .brand-tag{
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em;
+    color: var(--bg); background: var(--teal); padding: 2px 7px; border-radius: 3px;
+    transform: translateY(-4px); font-weight: 700;
+  }
+  nav.main-nav{ display:flex; gap: 28px; }
+  nav.main-nav a{
+    text-decoration:none; color: var(--text-muted); font-size: 0.92rem;
+    letter-spacing: 0.02em; transition: color .15s ease;
+  }
+  nav.main-nav a:hover, nav.main-nav a:focus-visible{ color: var(--gold); }
+  .header-cta{
+    display:flex; align-items:center; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family: var(--font-body); font-weight:600; font-size:0.92rem;
+    padding: 10px 20px; border-radius: 8px; border:1px solid transparent;
+    text-decoration:none; cursor:pointer; white-space:nowrap;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+  .btn-gold{ background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color:#1a1408; }
+  .btn-gold:hover{ transform: translateY(-1px); box-shadow: 0 8px 22px -8px var(--shadow); }
+  .btn-outline{ background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-outline:hover{ border-color: var(--gold); color: var(--gold); }
+  .btn-sm{ padding: 8px 14px; font-size: 0.82rem; }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--border); color:var(--text); border-radius:6px; padding:8px 10px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 84px 24px 96px;
+    overflow: hidden;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset: -20% -10% auto -10%; height: 640px;
+    background: radial-gradient(ellipse at center, var(--gold-dim), transparent 68%);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; max-width: 760px; margin: 0 auto; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em;
+    color: var(--teal); background: var(--teal-dim); border:1px solid var(--teal);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .hero h1{ font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height:1.15; margin-bottom: 20px; }
+  .hero h1 em{ font-style:normal; color: var(--gold); }
+  .hero p.lead{ font-size: 1.08rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 34px; }
+  .hero-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom: 48px; }
+  .trust-strip{
+    display:flex; justify-content:center; gap: 36px; flex-wrap:wrap;
+    padding-top: 28px; border-top: 1px solid var(--border);
+  }
+  .trust-item{ text-align:left; }
+  .trust-num{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.3rem; color: var(--gold); font-weight:700; }
+  .trust-label{ font-size: 0.78rem; color: var(--text-faint); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 88px 24px; }
+  .section-head{ max-width: 620px; margin: 0 auto 48px; text-align:center; }
+  .section-head .eyebrow{ margin-bottom: 16px; }
+  .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+  .section-head p{ color: var(--text-muted); }
+
+  /* ---------- Roadmap ---------- */
+  .roadmap{ background: var(--bg-raised); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .roadmap-track{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    max-width: 980px; margin: 0 auto; position:relative;
+  }
+  .roadmap-track::before{
+    content:""; position:absolute; top:19px; left: 12%; right:12%; height:1px;
+    background: repeating-linear-gradient(90deg, var(--border) 0 8px, transparent 8px 14px);
+  }
+  .roadmap-step{ text-align:center; padding: 0 12px; position:relative; }
+  .step-index{
+    width: 40px; height: 40px; border-radius:50%; margin: 0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono); font-weight:700; font-size:0.95rem;
+    background: var(--bg); border: 1.5px solid var(--gold); color: var(--gold);
+    position:relative; z-index:1;
+  }
+  .roadmap-step h3{ font-family: var(--font-body); font-size: 0.98rem; font-weight:700; margin-bottom:8px; }
+  .roadmap-step p{ font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ---------- Products ---------- */
+  .products-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px; max-width: 1180px; margin: 0 auto;
+  }
+  .card{
+    background: var(--bg-raised); border:1px solid var(--border); border-radius: 14px;
+    overflow:hidden; display:flex; flex-direction:column;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{ transform: translateY(-4px); border-color: var(--gold); }
+  .card-media{
+    position:relative; aspect-ratio: 4/3; display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-display); color: var(--bg);
+  }
+  .card-media .mono{
+    font-size: 2.6rem; font-weight:700; letter-spacing: -0.02em;
+  }
+  .card-badge{
+    position:absolute; top:12px; left:12px; font-family: var(--font-mono);
+    font-size: 0.66rem; letter-spacing:0.06em; padding: 4px 10px; border-radius:999px;
+    background: rgba(10,9,7,0.55); color:#fff; border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(4px);
+  }
+  .card-body{ padding: 18px 18px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-kind{ font-size: 0.7rem; letter-spacing: 0.1em; color: var(--teal); font-family: var(--font-mono); text-transform:uppercase; }
+  .card-title{ font-family: var(--font-body); font-size: 1.08rem; font-weight:700; }
+  .card-desc{ font-size: 0.86rem; color: var(--text-muted); flex:1; }
+  .card-meta{ display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+  .card-price{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--gold); font-weight:700; font-size:1.02rem; }
+  .card-price s{ color: var(--text-faint); font-weight:400; margin-right:6px; font-size:0.82rem; }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{ background: var(--bg-raised); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .quote-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:20px; max-width:1080px; margin:0 auto; }
+  .quote-card{ background: var(--bg); border:1px solid var(--border); border-radius:12px; padding:22px; }
+  .stars{ color: var(--gold); letter-spacing:2px; font-size:0.85rem; margin-bottom:10px; }
+  .quote-text{ font-size: 0.92rem; color: var(--text); margin-bottom:16px; }
+  .quote-who{ font-size:0.8rem; color: var(--text-faint); font-family: var(--font-mono); }
+
+  /* ---------- Final CTA ---------- */
+  .cta-band{
+    text-align:center; padding: 90px 24px;
+    background: linear-gradient(180deg, var(--bg), var(--bg-raised-2));
+  }
+  .cta-band h2{ font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom:16px; }
+  .cta-band p{ color: var(--text-muted); max-width: 480px; margin: 0 auto 32px; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- Footer ---------- */
+  footer.site{ border-top: 1px solid var(--border); padding: 44px 24px 36px; }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:28px;
+    max-width: 1180px; margin: 0 auto;
+  }
+  .footer-brand p{ color: var(--text-faint); font-size:0.84rem; max-width:280px; margin-top:10px; }
+  .footer-contact{ display:flex; flex-direction:column; gap:8px; font-size:0.88rem; }
+  .footer-contact a{ text-decoration:none; color: var(--text-muted); display:flex; align-items:center; gap:8px; }
+  .footer-contact a:hover{ color: var(--gold); }
+  .footer-legal{
+    max-width:1180px; margin: 30px auto 0; padding-top:20px; border-top:1px solid var(--border);
+    font-size: 0.76rem; color: var(--text-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- Floating Zalo ---------- */
+  .float-zalo{
+    position: fixed; bottom: 22px; right: 22px; z-index: 60;
+    display:flex; align-items:center; gap:10px;
+    background: var(--gold); color:#1a1408; text-decoration:none;
+    padding: 12px 18px 12px 12px; border-radius: 999px;
+    box-shadow: 0 10px 28px -8px var(--shadow);
+    font-weight:700; font-size:0.86rem;
+  }
+  .float-zalo .dot{
+    width:34px; height:34px; border-radius:50%; background:#1a1408; color: var(--gold);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:0.72rem;
+  }
+  .float-zalo .pulse{
+    position:absolute; inset:0; border-radius:999px; border: 2px solid var(--gold);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform: scale(1); opacity:0.7; }
+    100%{ transform: scale(1.35); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .float-zalo .pulse{ animation: none; display:none; }
+    .card, .btn{ transition: none; }
+  }
+
+  .reveal{ opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform: none; }
+
+  @media (max-width: 860px){
+    nav.main-nav{ display:none; }
+    .nav-toggle{ display:inline-flex; }
+    .roadmap-track{ grid-template-columns: repeat(2, 1fr); gap: 28px 0; }
+    .roadmap-track::before{ display:none; }
+    .footer-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="site">
+    <div class="header-row">
+      <a class="brand" href="#top">
+        <span class="brand-name">Lê Hoàng Lâm</span>
+        <span class="brand-tag">AI</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#lo-trinh">Lộ trình</a>
+        <a href="#danh-gia">Đánh giá</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-outline btn-sm" href="mailto:lehoanglam1972@gmail.com">Email</a>
+        <a class="btn btn-gold btn-sm" href="https://zalo.me/0908163851">Nhắn Zalo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">HỆ SINH THÁI SẢN PHẨM SỐ AI</span>
+        <h1>Làm chủ <em>AI</em>, xây thu nhập số<br>không cần biết lập trình</h1>
+        <p class="lead">
+          Bộ App &amp; khóa học AI thực chiến của Lê Hoàng Lâm — giúp người mới bắt đầu
+          dựng nội dung, chạy affiliate và tự động hoá công việc bằng AI, theo lộ trình rõ ràng từng bước.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#san-pham">Xem sản phẩm AI</a>
+          <a class="btn btn-outline" href="https://zalo.me/0908163851">Tư vấn qua Zalo: 0908 163 851</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item"><div class="trust-num">5.0 ★</div><div class="trust-label">Điểm đánh giá trung bình</div></div>
+          <div class="trust-item"><div class="trust-num">2.400+</div><div class="trust-label">Học viên đã tham gia</div></div>
+          <div class="trust-item"><div class="trust-num">04</div><div class="trust-label">Sản phẩm AI trong hệ thống</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="lo-trinh">
+      <div class="container section-head reveal">
+        <span class="eyebrow">LỘ TRÌNH</span>
+        <h2>4 bước làm chủ AI cho công việc &amp; kinh doanh</h2>
+        <p>Không cần xuất phát điểm kỹ thuật — mỗi sản phẩm là một bước, đi hết lộ trình là có một hệ thống AI vận hành cho riêng bạn.</p>
+      </div>
+      <div class="roadmap-track container">
+        <div class="roadmap-step reveal">
+          <div class="step-index">01</div>
+          <h3>Tư duy đúng về AI</h3>
+          <p>Hiểu bản chất, gỡ bỏ nỗi sợ công nghệ trước khi bắt tay vào làm.</p>
+        </div>
+        <div class="roadmap-step reveal">
+          <div class="step-index">02</div>
+          <h3>Sản xuất nội dung</h3>
+          <p>Dùng AI viết, dựng video, thiết kế ấn phẩm trong vài phút.</p>
+        </div>
+        <div class="roadmap-step reveal">
+          <div class="step-index">03</div>
+          <h3>Kiếm tiền Affiliate</h3>
+          <p>Ghép AI vào quy trình chạy Affiliate để nhân bản kết quả.</p>
+        </div>
+        <div class="roadmap-step reveal">
+          <div class="step-index">04</div>
+          <h3>Tự động hoá</h3>
+          <p>Xây hệ thống App AI chạy nền, giải phóng thời gian vận hành.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="san-pham">
+      <div class="section-head reveal">
+        <span class="eyebrow">SẢN PHẨM SỐ</span>
+        <h2>Chọn sản phẩm AI phù hợp với bạn</h2>
+        <p>App và khóa học được đóng gói riêng biệt — mua lẻ theo nhu cầu hoặc trọn bộ để đi hết lộ trình.</p>
+      </div>
+      <div class="products-grid">
+
+        <article class="card reveal">
+          <div class="card-media" style="background:linear-gradient(155deg,#3a2f16,#0b0a08);">
+            <span class="card-badge">Ebook · Nền tảng</span>
+            <span class="mono" style="color:var(--gold-bright);">AI</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kind">Ebook số</span>
+            <h3 class="card-title">Mật Mã Thu Nhập AI</h3>
+            <p class="card-desc">120 trang lộ trình dùng AI xây nguồn thu nhập thứ hai, kèm 30 prompt mẫu thực chiến.</p>
+            <div class="card-meta">
+              <span class="card-price"><s>390.000đ</s>197.000đ</span>
+              <a class="btn btn-gold btn-sm" href="https://zalo.me/0908163851">Mua ngay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media" style="background:linear-gradient(155deg,#123a34,#0b0a08);">
+            <span class="card-badge">Khóa học · 5 bài</span>
+            <span class="mono" style="color:var(--teal);">Cn</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kind">Khóa học video</span>
+            <h3 class="card-title">AI Content Master</h3>
+            <p class="card-desc">Quy trình dùng AI viết bài, dựng kịch bản và tạo video ngắn hàng loạt cho mọi nền tảng.</p>
+            <div class="card-meta">
+              <span class="card-price">397.000đ</span>
+              <a class="btn btn-gold btn-sm" href="https://zalo.me/0908163851">Mua ngay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media" style="background:linear-gradient(155deg,#3a1f16,#0b0a08);">
+            <span class="card-badge">Khóa học · 6 bài</span>
+            <span class="mono" style="color:var(--gold-bright);">Af</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kind">Khóa học video</span>
+            <h3 class="card-title">AI Affiliate System</h3>
+            <p class="card-desc">Hệ thống chọn sản phẩm, viết content bán hàng và chạy Affiliate bằng AI từ số 0.</p>
+            <div class="card-meta">
+              <span class="card-price">690.000đ</span>
+              <a class="btn btn-gold btn-sm" href="https://zalo.me/0908163851">Mua ngay</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media" style="background:linear-gradient(155deg,#171a2e,#0b0a08);">
+            <span class="card-badge">App · Bestseller</span>
+            <span class="mono" style="color:var(--teal);">Au</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kind">Ứng dụng AI</span>
+            <h3 class="card-title">AI Automation Pro</h3>
+            <p class="card-desc">App tự động hoá: soạn nội dung, trả lời khách, lên lịch đăng bài — không cần biết code.</p>
+            <div class="card-meta">
+              <span class="card-price">1.290.000đ</span>
+              <a class="btn btn-gold btn-sm" href="https://zalo.me/0908163851">Mua ngay</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="testimonials" id="danh-gia">
+      <div class="section-head reveal">
+        <span class="eyebrow">HỌC VIÊN NÓI GÌ</span>
+        <h2>Kết quả thật từ người dùng thật</h2>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">"Trước giờ mình sợ công nghệ, học xong AI Content Master mới thấy AI dễ dùng đến vậy. Ra được video đầu tiên trong ngày."</p>
+          <div class="quote-who">Thu Trang — Kinh doanh online, TP.HCM</div>
+        </div>
+        <div class="quote-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">"AI Affiliate System giúp mình có đơn hàng đầu tiên chỉ sau 9 ngày áp dụng, không cần chạy quảng cáo."</p>
+          <div class="quote-who">Minh Khoa — Nhân viên văn phòng, Hà Nội</div>
+        </div>
+        <div class="quote-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">"App Automation Pro thay mình trả lời khách và lên lịch bài đăng, tiết kiệm gần 2 giờ mỗi ngày."</p>
+          <div class="quote-who">Ngọc Hân — Chủ shop thời trang, Đà Nẵng</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="lien-he">
+      <div class="reveal">
+        <h2>Sẵn sàng bắt đầu với AI?</h2>
+        <p>Nhắn Zalo để được tư vấn sản phẩm phù hợp, hoặc gửi email nếu bạn cần hoá đơn / hợp tác doanh nghiệp.</p>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href="https://zalo.me/0908163851">Nhắn Zalo: 0908 163 851</a>
+          <a class="btn btn-outline" href="mailto:lehoanglam1972@gmail.com">lehoanglam1972@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="footer-row">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-name">Lê Hoàng Lâm</span><span class="brand-tag">AI</span></a>
+        <p>Sản phẩm số &amp; khóa học AI thực chiến, giúp người Việt làm chủ công nghệ để tạo thu nhập.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="https://zalo.me/0908163851">Zalo: 0908 163 851</a>
+        <a href="mailto:lehoanglam1972@gmail.com">lehoanglam1972@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Lê Hoàng Lâm AI. Đã đăng ký bản quyền nội dung.</span>
+      <span>Sản phẩm số — không hỗ trợ hoàn phí sau khi đã truy cập nội dung.</span>
+    </div>
+  </footer>
+
+  <a class="float-zalo" href="https://zalo.me/0908163851" aria-label="Nhắn tin Zalo cho Lê Hoàng Lâm AI">
+    <span class="dot" style="position:relative;">Za<span class="pulse" aria-hidden="true"></span></span>
+    Nhắn Zalo · Rep nhanh
+  </a>
+
+</div>
+
+<script>
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
